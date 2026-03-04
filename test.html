@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+background:linear-gradient(135deg,#ff9966,#ff5e62);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Poppins,sans-serif;
+}
+
+.card{
+background:white;
+width:520px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+button{
+width:100%;
+margin:8px 0;
+padding:10px;
+border:none;
+border-radius:8px;
+background:#ff5e62;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.timer{
+font-size:22px;
+color:red;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h3 id="savol"></h3>
+
+<div class="timer" id="timer">10</div>
+
+<div id="variantlar"></div>
+
+<div id="feedback"></div>
+
+<h3 id="natija"></h3>
+</div>
+
+<script>
+
+let fan = localStorage.getItem("fan");
+let daraja = localStorage.getItem("daraja");
+
+/* ========= TEST BAZA ========= */
+
+const baza = {
+
+matematika:{
+oson:[
+{q:"2+2=?",v:["3","4","5","6"],t:1},
+{q:"5+3=?",v:["6","7","8","9"],t:2},
+{q:"10-4=?",v:["5","6","7","4"],t:3},
+{q:"8/2=?",v:["2","3","4","5"],t:2},
+{q:"7+6=?",v:["11","12","13","14"],t:2},
+{q:"9-3=?",v:["5","6","7","8"],t:1},
+{q:"3*4=?",v:["10","11","12","13"],t:2},
+{q:"20/4=?",v:["3","4","5","6"],t:1},
+{q:"15-5=?",v:["5","10","7","9"],t:1},
+{q:"6*2=?",v:["10","11","12","13"],t:2}
+],
+
+orta:[
+{q:"12*2=?",v:["20","24","30","18"],t:1},
+{q:"15-5=?",v:["5","10","7","9"],t:1},
+{q:"36/6=?",v:["4","5","6","7"],t:2},
+{q:"9*5=?",v:["40","45","50","55"],t:1},
+{q:"14+6=?",v:["18","20","22","24"],t:1},
+{q:"7*8=?",v:["54","56","58","60"],t:1},
+{q:"100/4=?",v:["20","25","30","35"],t:1},
+{q:"13*3=?",v:["36","39","40","41"],t:1},
+{q:"81/9=?",v:["6","7","8","9"],t:3},
+{q:"45+15=?",v:["50","55","60","65"],t:2}
+],
+
+qiyin:[
+{q:"(5+5)*2=?",v:["10","15","20","25"],t:2},
+{q:"144/12=?",v:["10","11","12","13"],t:2},
+{q:"25*4-10=?",v:["80","90","95","100"],t:1},
+{q:"(9*9)-20=?",v:["61","70","75","80"],t:0},
+{q:"200/5-15=?",v:["20","25","30","35"],t:1},
+{q:"13*7=?",v:["81","91","93","95"],t:1},
+{q:"99-45=?",v:["50","54","56","60"],t:1},
+{q:"11*11=?",v:["100","110","121","130"],t:2},
+{q:"150/3=?",v:["40","50","60","70"],t:1},
+{q:"(16+4)/2=?",v:["8","9","10","11"],t:2}
+]
+
+}
+
+};
+
+/* ========= RANDOM 10 TA SAVOL ========= */
+
+let savollar = baza[fan][daraja];
+
+savollar = savollar.sort(()=>Math.random()-0.5).slice(0,10);
+
+/* ========= LOGIKA ========= */
+
+let index=0;
+let togri=0;
+let xato=0;
+let time=10;
+let timer;
+
+function startTimer(){
+clearInterval(timer);
+time=10;
+
+timer=setInterval(()=>{
+time--;
+timerEl.innerHTML=time;
+
+if(time<=0){
+clearInterval(timer);
+feedback.innerHTML="⏰ Vaqt tugadi!";
+index++;
+setTimeout(chiqar,1000);
+}
+},1000);
+}
+
+let timerEl=document.getElementById("timer");
+let feedback=document.getElementById("feedback");
+
+function chiqar(){
+
+if(index>=savollar.length){
+savol.innerHTML="Test tugadi 🎯";
+variantlar.innerHTML="";
+
+natija.innerHTML=
+"✅ To'g'ri: "+togri+
+"<br>❌ Xato: "+xato+
+(togri>=8?"<br>🧠 Siz juda aqillisiz!":"");
+
+return;
+}
+
+startTimer();
+
+let s=savollar[index];
+
+savol.innerHTML=(index+1)+". "+s.q;
+
+let html="";
+
+s.v.forEach((v,i)=>{
+html+=`<button onclick="tekshir(${i})">${v}</button>`;
+});
+
+variantlar.innerHTML=html;
+feedback.innerHTML="";
+}
+
+function tekshir(ans){
+
+clearInterval(timer);
+
+let s=savollar[index];
+
+if(ans===s.t){
+togri++;
+feedback.innerHTML="✅ To'g'ri 😊";
+}else{
+xato++;
+feedback.innerHTML="❌ Xato 😢";
+}
+
+index++;
+setTimeout(chiqar,1000);
+}
+
+chiqar();
+
+</script>
+
+</body>
+</html>

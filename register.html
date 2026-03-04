@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+.card{
+background:white;
+width:380px;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+text-align:center;
+}
+h2{margin-bottom:20px;}
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#667eea;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+.error{color:red;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>📝 Registratsiya</h2>
+
+<input type="text" id="fam" placeholder="👤 Familiya">
+<input type="text" id="ism" placeholder="🙂 Ism">
+<input type="text" id="tel" placeholder="📞 Telefon (7+ raqam)">
+
+<button onclick="tekshir()">Davom etish 🚀</button>
+
+<p id="xato" class="error"></p>
+</div>
+
+<script>
+function tekshir(){
+
+let fam = document.getElementById("fam").value.trim();
+let ism = document.getElementById("ism").value.trim();
+let tel = document.getElementById("tel").value.trim();
+
+let harf = /^[A-Za-zʻʼ'`]+$/;
+let raqam = /^[0-9]{7,}$/;
+
+if(!harf.test(fam) || !harf.test(ism) || !raqam.test(tel)){
+document.getElementById("xato").innerHTML="⚠️ Maydonni to'g'ri to'ldiring!";
+}else{
+localStorage.setItem("ism", ism);
+localStorage.setItem("fam", fam);
+window.location.href="index.html";
+}
+
+}
+</script>
+
+</body>
+</html>

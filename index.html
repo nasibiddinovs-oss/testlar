@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Fan Tanlash</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#43cea2,#185a9d);
+}
+.card{
+background:white;
+width:420px;
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+text-align:center;
+}
+select,button{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+button{
+background:#185a9d;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h3 id="welcome"></h3>
+
+<select id="fan">
+<option value="matematika">📘 Matematika</option>
+<option value="fizika">⚡ Fizika</option>
+<option value="ingliz">🌍 Ingliz tili</option>
+</select>
+
+<select id="daraja">
+<option value="oson">🟢 Oson</option>
+<option value="orta">🟡 O'rta</option>
+<option value="qiyin">🔴 Qiyin</option>
+</select>
+
+<button onclick="boshlash()">Testni boshlash 🎯</button>
+</div>
+
+<script>
+welcome.innerHTML="Xush kelibsiz, "+localStorage.getItem("ism")+" 👋";
+
+function boshlash(){
+localStorage.setItem("fan",fan.value);
+localStorage.setItem("daraja",daraja.value);
+window.location.href="test.html";
+}
+</script>
+
+</body>
+</html>
